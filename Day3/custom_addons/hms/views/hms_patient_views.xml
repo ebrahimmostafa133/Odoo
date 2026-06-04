@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- List View for Patients -->
+        <record id="view_hms_patient_tree" model="ir.ui.view">
+            <field name="name">hms.patient.tree</field>
+            <field name="model">hms.patient</field>
+            <field name="arch" type="xml">
+                <tree string="Patients">
+                    <field name="first_name"/>
+                    <field name="last_name"/>
+                    <field name="age"/>
+                    <field name="blood_type"/>
+                    <field name="pcr"/>
+                    <field name="cr_ratio"/>
+                </tree>
+            </field>
+        </record>
+
+        <!-- Form View for Patients -->
+        <record id="view_hms_patient_form" model="ir.ui.view">
+            <field name="name">hms.patient.form</field>
+            <field name="model">hms.patient</field>
+            <field name="arch" type="xml">
+                <form string="Patient Card">
+                    <header>
+                        <field name="state" widget="statusbar" options="{'clickable': '1'}"/>
+                    </header>
+                    <sheet>
+                        <field name="image" widget="image" class="oe_avatar" options="{'zoom': true, 'preview_image': 'image'}"/>
+                        <div class="oe_title">
+                            <h1>
+                                <table>
+                                    <tr>
+                                        <td style="padding-right: 10px;">
+                                            <field name="first_name" placeholder="First Name"/>
+                                        </td>
+                                        <td>
+                                            <field name="last_name" placeholder="Last Name"/>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </h1>
+                        </div>
+                        <group>
+                            <group string="Personal Information">
+                                <field name="email"/>
+                                <field name="birth_date"/>
+                                <field name="age"/>
+                                <field name="address"/>
+                            </group>
+                            <group string="Medical Information">
+                                <field name="blood_type"/>
+                                <field name="pcr"/>
+                                <field name="cr_ratio" required="pcr == True"/>
+                                <field name="department_id"/>
+                                <field name="department_capacity"/>
+                                <field name="doctor_ids" widget="many2many_tags" readonly="not department_id"/>
+                            </group>
+                        </group>
+                        <notebook>
+                            <page string="Medical History" invisible="age &lt; 50">
+                                <field name="history" placeholder="Enter patient clinical history..."/>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <!-- Window Action for Patients -->
+        <record id="action_hms_patient" model="ir.actions.act_window">
+            <field name="name">Patients</field>
+            <field name="res_model">hms.patient</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+
+        <!-- Root Menu for HMS -->
+        <menuitem
+            id="menu_hms_root"
+            name="HMS"
+        />
+
+        <!-- Menu Item for Patients under Root -->
+        <menuitem
+            id="menu_hms_patients"
+            name="Patients"
+            parent="menu_hms_root"
+            action="action_hms_patient"
+        />
+
+    </data>
+</odoo>
