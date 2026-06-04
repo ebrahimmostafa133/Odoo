@@ -1,0 +1,26 @@
+<odoo>
+    <data>
+
+        <record id="hms_category" model="ir.module.category">
+            <field name="name">HMS</field>
+        </record>
+
+        <record id="hms_group_user" model="res.groups">
+            <field name="name">User</field>
+            <field name="category_id" ref="hms_category"/>
+        </record>
+
+        <record id="hms_group_manager" model="res.groups">
+            <field name="name">Manager</field>
+            <field name="category_id" ref="hms_category"/>
+        </record>
+
+        <record id="hms_patient_own_records_only" model="ir.rule">
+            <field name="name">HMS Patient own records only</field>
+            <field name="model_id" ref="model_hms_patient"/>
+            <field name="groups" eval="[(4, ref('hms_group_user'))]"/>
+            <field name="domain_force">[('create_uid', '=', user.id)]</field>
+        </record>
+
+    </data>
+</odoo>

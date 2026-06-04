@@ -1,0 +1,97 @@
+<odoo>
+    <data>
+        <template id="hms_patient_template">
+            <t t-call="web.html_container">
+                <t t-foreach="docs" t-as="o">
+                    <t t-call="web.external_layout">
+                        <div class="page">
+                            <div class="row bg-200">
+                                <div class="col-12 text-left">
+                                    <span class="align-left text-danger">
+                                        <strong>Patient Status Report</strong>
+                                    </span>
+                                </div>
+                            </div>
+                            <table class="table borderless" style="height:100px;">
+                                <tr>
+                                    <td>
+                                        <strong>Name: </strong>
+                                        <span t-field="o.first_name"/>
+                                        <span t-field="o.last_name"/>
+                                    </td>
+                                    <td>
+                                        <strong>Birth date: </strong>
+                                        <span t-field="o.birth_date"/>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <strong>Age: </strong>
+                                        <span t-field="o.age"/>
+                                    </td>
+                                    <td>
+                                        <strong>PCR: </strong>
+                                        <span t-field="o.pcr"/>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <strong>Department: </strong>
+                                        <span t-field="o.department_id"/>
+                                    </td>
+                                    <td>
+                                        <strong>Blood Type: </strong>
+                                        <span t-field="o.blood_type"/>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <strong>Doctors: </strong>
+                                        <t t-foreach="o.doctor_ids" t-as="doc">
+                                            <span t-field="doc.first_name"/>
+                                            <span t-field="doc.last_name"/>
+                                            <t t-if="not doc_last">, </t>
+                                        </t>
+                                    </td>
+                                    <td>
+                                        <strong>Email: </strong>
+                                        <span t-field="o.email"/>
+                                    </td>
+                                </tr>
+                            </table>
+                            <div>
+                                <center>
+                                    <strong>Log History</strong>
+                                </center>
+                            </div>
+                            <table class="table table-sm table-bordered">
+                                <thead style="display: table-row-group">
+                                    <tr class="table-primary border border-white">
+                                        <th class="text-center border border-white">User</th>
+                                        <th class="text-center border border-white">Date</th>
+                                        <th class="text-center border border-white">Info</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <t t-foreach="o.log_ids" t-as="log">
+                                        <tr class="border border-white">
+                                            <td class="text-center border border-white">
+                                                <span t-field="log.create_uid"/>
+                                            </td>
+                                            <td class="text-center border border-white">
+                                                <span t-field="log.create_date"/>
+                                            </td>
+                                            <td class="text-center border border-white">
+                                                <span t-field="log.description"/>
+                                            </td>
+                                        </tr>
+                                    </t>
+                                </tbody>
+                            </table>
+                        </div>
+                    </t>
+                </t>
+            </t>
+        </template>
+    </data>
+</odoo>

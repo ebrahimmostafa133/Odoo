@@ -1,0 +1,9 @@
+id,name,model_id:id,group_id:id,perm_read,perm_create,perm_write,perm_unlink
+hms_user_patient_access,hms.user.patient,model_hms_patient,hms_group_user,1,1,1,0
+hms_user_department_access,hms.user.department,model_hms_department,hms_group_user,1,0,0,0
+hms_user_doctor_access,hms.user.doctor,model_hms_doctor,hms_group_user,1,0,0,0
+hms_user_patient_log_access,hms.user.patient.log,model_hms_patient_log,hms_group_user,1,1,1,0
+hms_manager_patient_access,hms.manager.patient,model_hms_patient,hms_group_manager,1,1,1,1
+hms_manager_department_access,hms.manager.department,model_hms_department,hms_group_manager,1,1,1,1
+hms_manager_doctor_access,hms.manager.doctor,model_hms_doctor,hms_group_manager,1,1,1,1
+hms_manager_patient_log_access,hms.manager.patient.log,model_hms_patient_log,hms_group_manager,1,1,1,1
