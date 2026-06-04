@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- Action to open Student views -->
+        <record id="action_iti_student" model="ir.actions.act_window">
+            <field name="name">Students</field>
+            <field name="res_model">iti.student</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+
+        <!-- Root Menu Item -->
+        <menuitem
+            id="menu_iti_root"
+            name="ITI"
+        />
+
+        <!-- Sub-menu Item linking to Action -->
+        <menuitem
+            id="menu_iti_students"
+            name="Students"
+            parent="menu_iti_root"
+            action="action_iti_student"
+        />
+
+    </data>
+</odoo>
